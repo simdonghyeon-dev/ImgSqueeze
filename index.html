@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>브라우저 이미지 압축기</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="ad-slot ad-slot-top" aria-label="상단 광고 영역">
+        <span>AdSense Banner 728x90</span>
+      </div>
+
+      <section class="hero">
+        <p class="eyebrow">100% Browser-side</p>
+        <h1>이미지를 빠르게 압축하고 원하는 포맷으로 변환하세요</h1>
+        <p>
+          파일은 서버로 업로드되지 않습니다. 사용자의 브라우저 안에서만 이미지 압축과
+          확장자 변환이 처리됩니다.
+        </p>
+      </section>
+    </header>
+
+    <main class="app-shell">
+      <section class="panel upload-panel">
+        <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="이미지 업로드">
+          <input id="fileInput" type="file" accept="image/*" hidden />
+          <div class="drop-icon">+</div>
+          <h2>이미지를 드래그하거나 클릭해서 업로드</h2>
+          <p>JPEG, PNG, WebP, BMP 이미지를 지원합니다.</p>
+          <strong id="selectedFileName">선택된 파일 없음</strong>
+        </div>
+
+        <div class="options-grid" aria-label="압축 옵션">
+          <label class="field">
+            <span>압축률 / 화질 <b id="qualityValue">0.8</b></span>
+            <input id="qualityInput" type="range" min="0.1" max="1" step="0.1" value="0.8" />
+          </label>
+
+          <label class="field">
+            <span>최대 해상도 너비(px)</span>
+            <input
+              id="maxWidthInput"
+              type="number"
+              min="1"
+              inputmode="numeric"
+              placeholder="제한 없음"
+            />
+          </label>
+
+          <label class="field">
+            <span>출력 포맷</span>
+            <select id="formatSelect">
+              <option value="original">원본 유지</option>
+              <option value="image/jpeg">JPEG</option>
+              <option value="image/png">PNG</option>
+              <option value="image/webp">WebP</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="compressButton" class="primary-button" disabled>압축 시작</button>
+          <button id="downloadButton" class="secondary-button" disabled>다운로드</button>
+        </div>
+
+        <div id="status" class="status" aria-live="polite">
+          <span class="spinner" hidden></span>
+          <span id="statusText">이미지를 선택하면 압축을 시작할 수 있습니다.</span>
+        </div>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Result</p>
+          <h2>압축 전후 비교</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>구분</th>
+                <th>파일명</th>
+                <th>용량</th>
+                <th>감소율</th>
+              </tr>
+            </thead>
+            <tbody id="resultBody">
+              <tr class="empty-row">
+                <td colspan="4">아직 압축 결과가 없습니다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="ad-slot ad-slot-bottom" aria-label="하단 광고 영역">
+        <span>AdSense Banner 728x90</span>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"
+      onerror="this.onerror=null;this.src='https://unpkg.com/browser-image-compression@2.0.2/dist/browser-image-compression.js';"
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
