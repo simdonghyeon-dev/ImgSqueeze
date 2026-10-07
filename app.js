@@ -40,7 +40,7 @@ function setStatus(message, type = "idle", loading = false) {
   }`;
 }
 
-function resetResult() {
+function resetResult() {  
   compressedFile = null;
   downloadButton.disabled = true;
 
