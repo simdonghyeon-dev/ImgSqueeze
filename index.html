@@ -7,11 +7,22 @@
     <meta name="naver-site-verification" content="bbfeb5a8074e92d18a621f244565447dad36aa6d" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>브라우저 이미지 압축기</title>
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="site-header">
-      
+      <div class="theme-toolbar">
+        <span id="themeDescription">기기 시간에 맞춰 배경이 바뀝니다.</span>
+        <label class="theme-picker" for="themeSelect">
+          <span>화면 테마</span>
+          <select id="themeSelect" aria-describedby="themeDescription">
+            <option value="auto">자동</option>
+            <option value="light">라이트</option>
+            <option value="dark">다크</option>
+          </select>
+        </label>
+      </div>
 
       <section class="hero">
         <p class="eyebrow">100% Browser-side</p>

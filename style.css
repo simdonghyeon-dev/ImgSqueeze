@@ -11,6 +11,64 @@
   --success: #34d399;
   --danger: #fb7185;
   --shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
+  --background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 34rem), linear-gradient(135deg, #0f172a 0%, #111827 52%, #0b1120 100%);
+  --surface: rgba(17, 24, 39, 0.92);
+  --drop: rgba(15, 23, 42, 0.72);
+  --input: #0b1220;
+  --filename: #bae6fd;
+  --heading: #cbd5e1;
+  --button-text: #082f49;
+}
+
+:root[data-theme="morning"],
+:root[data-theme="day"],
+:root[data-theme="evening"] {
+  color-scheme: light;
+  --text: #172b45;
+  --muted: #526278;
+  --line: rgba(51, 65, 85, 0.22);
+  --brand: #0369a1;
+  --brand-strong: #075985;
+  --success: #047857;
+  --danger: #be123c;
+  --shadow: 0 24px 80px rgba(51, 65, 85, 0.1);
+  --surface: rgba(255, 255, 255, 0.92);
+  --drop: rgba(241, 247, 252, 0.85);
+  --input: #ffffff;
+  --filename: #075985;
+  --heading: #334155;
+  --button-text: #ffffff;
+  --background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 52%, #dbeafe 100%);
+}
+
+:root[data-theme="morning"] {
+  --background: linear-gradient(135deg, #fff5df 0%, #f5f8f5 52%, #dceefa 100%);
+}
+
+:root[data-theme="evening"] {
+  --background: linear-gradient(135deg, #ffe4d4 0%, #f4e7ef 52%, #e4ddf7 100%);
+}
+
+.theme-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.theme-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-picker select {
+  width: auto;
+  min-width: 100px;
 }
 
 * {
@@ -20,9 +78,7 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background:
-    radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 34rem),
-    linear-gradient(135deg, #0f172a 0%, #111827 52%, #0b1120 100%);
+  background: var(--background);
   color: var(--text);
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -100,7 +156,7 @@ select {
 .panel {
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(17, 24, 39, 0.86);
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 
@@ -115,7 +171,7 @@ select {
   padding: 28px;
   border: 2px dashed rgba(56, 189, 248, 0.45);
   border-radius: 8px;
-  background: rgba(15, 23, 42, 0.72);
+  background: var(--drop);
   text-align: center;
   cursor: pointer;
   transition:
@@ -159,7 +215,7 @@ select {
 #selectedFileName {
   max-width: 100%;
   overflow-wrap: anywhere;
-  color: #bae6fd;
+  color: var(--filename);
 }
 
 .options-grid {
@@ -196,7 +252,7 @@ select {
   height: 46px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #0b1220;
+  background: var(--input);
   color: var(--text);
   padding: 0 12px;
 }
@@ -238,6 +294,7 @@ button:disabled {
 
 .primary-button {
   flex: 1;
+  color: var(--button-text);
   background: linear-gradient(135deg, var(--brand), var(--brand-strong));
 }
 
@@ -305,7 +362,7 @@ td {
 }
 
 th {
-  color: #cbd5e1;
+  color: var(--heading);
   font-size: 0.82rem;
   text-transform: uppercase;
 }
