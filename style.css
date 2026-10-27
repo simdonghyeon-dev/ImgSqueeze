@@ -13,7 +13,7 @@
   --shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
   --background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 34rem), linear-gradient(135deg, #0f172a 0%, #111827 52%, #0b1120 100%);
   --photo: url("assets/backgrounds/night.webp");
-  --veil: rgba(8, 15, 32, 0.52);
+  --veil: rgba(8, 15, 32, 0.30);
   --surface: rgba(17, 24, 39, 0.94);
   --drop: rgba(15, 23, 42, 0.72);
   --input: #0b1220;
@@ -28,7 +28,7 @@
 :root[data-theme="day"],
 :root[data-theme="evening"] {
   color-scheme: light;
-  --veil: rgba(248, 250, 252, 0.64);
+  --veil: rgba(248, 250, 252, 0.25);
   --text: #172b45;
   --muted: #526278;
   --line: rgba(51, 65, 85, 0.22);
