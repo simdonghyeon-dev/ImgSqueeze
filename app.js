@@ -3,7 +3,6 @@ const fileInput = document.querySelector("#fileInput");
 const selectedFileName = document.querySelector("#selectedFileName");
 const qualityInput = document.querySelector("#qualityInput");
 const qualityValue = document.querySelector("#qualityValue");
-const maxWidthInput = document.querySelector("#maxWidthInput");
 const formatSelect = document.querySelector("#formatSelect");
 const compressButton = document.querySelector("#compressButton");
 const downloadButton = document.querySelector("#downloadButton");
@@ -119,12 +118,11 @@ function loadImage(file) {
 }
 
 // CDN 라이브러리가 차단될 때도 서버 없이 Canvas로 압축/변환을 수행합니다.
-async function compressWithCanvas(file, outputType, quality, maxWidth) {
+async function compressWithCanvas(file, outputType, quality) {
   const image = await loadImage(file);
-  const scale = maxWidth && image.width > maxWidth ? maxWidth / image.width : 1;
   const canvas = document.createElement("canvas");
-  canvas.width = Math.max(1, Math.round(image.width * scale));
-  canvas.height = Math.max(1, Math.round(image.height * scale));
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
 
   const context = canvas.getContext("2d");
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
@@ -145,7 +143,7 @@ async function compressWithCanvas(file, outputType, quality, maxWidth) {
   });
 }
 
-async function compressImage(file, outputType, quality, maxWidth) {
+async function compressImage(file, outputType, quality) {
   if (typeof imageCompression === "function") {
     const originalSizeMB = file.size / 1024 / 1024;
 
@@ -153,7 +151,7 @@ async function compressImage(file, outputType, quality, maxWidth) {
     const options = {
       maxSizeMB: Math.max(0.01, originalSizeMB * quality),
       initialQuality: quality,
-      alwaysKeepResolution: !maxWidth,
+      alwaysKeepResolution: true,
       fileType: outputType,
       useWebWorker: true,
       onProgress: (progress) => {
@@ -161,15 +159,11 @@ async function compressImage(file, outputType, quality, maxWidth) {
       },
     };
 
-    if (maxWidth) {
-      options.maxWidthOrHeight = maxWidth;
-    }
-
     return imageCompression(file, options);
   }
 
   setStatus("CDN 라이브러리 로드가 지연되어 브라우저 기본 압축으로 처리 중입니다.", "idle", true);
-  return compressWithCanvas(file, outputType, quality, maxWidth);
+  return compressWithCanvas(file, outputType, quality);
 }
 
 function handleFile(file) {
@@ -229,11 +223,10 @@ compressButton.addEventListener("click", async () => {
   setStatus("압축 중... 0%", "idle", true);
 
   const outputType = getOutputType(originalFile);
-  const maxWidth = Number(maxWidthInput.value);
   const quality = Number(qualityInput.value);
 
   try {
-    const result = await compressImage(originalFile, outputType, quality, maxWidth);
+    const result = await compressImage(originalFile, outputType, quality);
     const outputName = buildOutputName(originalFile, outputType);
     compressedFile = new File([result], outputName, {
       type: outputType,

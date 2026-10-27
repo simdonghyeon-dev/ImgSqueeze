@@ -12,7 +12,9 @@
   --danger: #fb7185;
   --shadow: 0 24px 80px rgba(2, 6, 23, 0.45);
   --background: radial-gradient(circle at top left, rgba(14, 165, 233, 0.18), transparent 34rem), linear-gradient(135deg, #0f172a 0%, #111827 52%, #0b1120 100%);
-  --surface: rgba(17, 24, 39, 0.92);
+  --photo: url("assets/backgrounds/night.webp");
+  --veil: rgba(8, 15, 32, 0.52);
+  --surface: rgba(17, 24, 39, 0.94);
   --drop: rgba(15, 23, 42, 0.72);
   --input: #0b1220;
   --filename: #bae6fd;
@@ -20,10 +22,13 @@
   --button-text: #082f49;
 }
 
+:root[data-theme="sunrise"],
 :root[data-theme="morning"],
+:root[data-theme="afternoon"],
 :root[data-theme="day"],
 :root[data-theme="evening"] {
   color-scheme: light;
+  --veil: rgba(248, 250, 252, 0.64);
   --text: #172b45;
   --muted: #526278;
   --line: rgba(51, 65, 85, 0.22);
@@ -41,34 +46,34 @@
   --background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 52%, #dbeafe 100%);
 }
 
-:root[data-theme="morning"] {
+:root[data-theme="midnight"] {
+  --photo: url("assets/backgrounds/midnight.webp");
+  --background: radial-gradient(ellipse at top right, rgba(71, 58, 132, 0.3), transparent 65%), linear-gradient(145deg, #060b1b, #10182e 55%, #090e20);
+}
+
+:root[data-theme="dawn"] {
+  --photo: url("assets/backgrounds/dawn.webp");
+  --background: radial-gradient(ellipse at bottom left, rgba(190, 125, 163, 0.24), transparent 65%), linear-gradient(145deg, #202640, #393854 55%, #49405d);
+}
+
+:root[data-theme="sunrise"] {
+  --photo: url("assets/backgrounds/sunrise.webp");
   --background: linear-gradient(135deg, #fff5df 0%, #f5f8f5 52%, #dceefa 100%);
 }
 
+:root[data-theme="morning"] {
+  --photo: url("assets/backgrounds/morning.webp");
+  --background: linear-gradient(135deg, #d9f3f1 0%, #effaf7 52%, #e2f0fc 100%);
+}
+
+:root[data-theme="afternoon"] {
+  --photo: url("assets/backgrounds/afternoon.webp");
+  --background: linear-gradient(135deg, #f8edcf 0%, #f8f4e9 52%, #dfedf0 100%);
+}
+
 :root[data-theme="evening"] {
-  --background: linear-gradient(135deg, #ffe4d4 0%, #f4e7ef 52%, #e4ddf7 100%);
-}
-
-.theme-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 28px;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.theme-picker {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.theme-picker select {
-  width: auto;
-  min-width: 100px;
+  --photo: url("assets/backgrounds/evening.webp");
+  --background: radial-gradient(ellipse at bottom left, #ffd6ad, transparent 65%), linear-gradient(135deg, #ffe4d4 0%, #f4dce8 52%, #dcd4f3 100%);
 }
 
 * {
@@ -220,7 +225,7 @@ select {
 
 .options-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 18px;
 }
@@ -246,7 +251,6 @@ input[type="range"] {
   accent-color: var(--brand);
 }
 
-input[type="number"],
 select {
   width: 100%;
   height: 46px;
@@ -257,7 +261,6 @@ select {
   padding: 0 12px;
 }
 
-input[type="number"]:focus,
 select:focus {
   border-color: var(--brand);
   outline: 3px solid rgba(56, 189, 248, 0.14);
@@ -428,4 +431,25 @@ td:nth-child(2) {
   .actions {
     flex-direction: column;
   }
+}
+
+:root[data-theme="day"] {
+  --photo: url("assets/backgrounds/day.webp");
+}
+
+/* Decorative scenery stays behind the UI; gradients remain as a load fallback. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(var(--veil), var(--veil)), var(--photo);
+  background-size: cover;
+  background-position: center;
+}
+
+body {
+  isolation: isolate;
+  padding-bottom: 32px;
 }

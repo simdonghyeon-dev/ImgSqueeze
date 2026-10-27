@@ -1,0 +1,46 @@
+{
+  "tool": "Built-in image_gen",
+  "promptTemplate": "Use case: photorealistic-natural. Asset type: wide website background photograph. {scene} Landscape 16:9, spacious sky occupying upper two thirds, unobtrusive natural detail, realistic editorial landscape photography, calm subdued colors suitable behind a web interface. No text, watermark, people, buildings, collage or borders. Produce one image.",
+  "images": [
+    {
+      "name": "midnight",
+      "scene": "Deep midnight, subtle Milky Way and fine stars above distant dark mountain silhouettes, deep navy.",
+      "path": "midnight.webp"
+    },
+    {
+      "name": "dawn",
+      "scene": "Predawn lavender sky, low mist drifting through distant quiet hills, soft violet blue.",
+      "path": "dawn.webp"
+    },
+    {
+      "name": "sunrise",
+      "scene": "Early sunrise, warm cream and pale gold light over misty rolling hills, tranquil.",
+      "path": "sunrise.webp"
+    },
+    {
+      "name": "morning",
+      "scene": "Fresh morning, airy pale blue sky and soft clouds over a green meadow with grasses leaning in a breeze.",
+      "path": "morning.webp"
+    },
+    {
+      "name": "day",
+      "scene": "Clear midday blue sky, delicate white clouds and distant green hills, spacious.",
+      "path": "day.webp"
+    },
+    {
+      "name": "afternoon",
+      "scene": "Warm afternoon sunlight over a meadow, graceful grasses bending in the wind, muted golden tones.",
+      "path": "afternoon.webp"
+    },
+    {
+      "name": "evening",
+      "scene": "Beautiful peach orange sunset and lavender clouds over layered distant hills.",
+      "path": "evening.webp"
+    },
+    {
+      "name": "night",
+      "scene": "Quiet blue night sky with scattered realistic stars and a small crescent moon above distant hills.",
+      "path": "night.webp"
+    }
+  ]
+}

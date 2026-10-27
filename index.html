@@ -12,18 +12,6 @@
   </head>
   <body>
     <header class="site-header">
-      <div class="theme-toolbar">
-        <span id="themeDescription">기기 시간에 맞춰 배경이 바뀝니다.</span>
-        <label class="theme-picker" for="themeSelect">
-          <span>화면 테마</span>
-          <select id="themeSelect" aria-describedby="themeDescription">
-            <option value="auto">자동</option>
-            <option value="light">라이트</option>
-            <option value="dark">다크</option>
-          </select>
-        </label>
-      </div>
-
       <section class="hero">
         <p class="eyebrow">100% Browser-side</p>
         <h1>이미지를 빠르게 압축하고 원하는 포맷으로 변환하세요</h1>
@@ -48,17 +36,6 @@
           <label class="field">
             <span>압축률 / 화질 <b id="qualityValue">0.8</b></span>
             <input id="qualityInput" type="range" min="0.1" max="1" step="0.1" value="0.8" />
-          </label>
-
-          <label class="field">
-            <span>최대 해상도 너비(px)</span>
-            <input
-              id="maxWidthInput"
-              type="number"
-              min="1"
-              inputmode="numeric"
-              placeholder="제한 없음"
-            />
           </label>
 
           <label class="field">
