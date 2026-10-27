@@ -10,6 +10,7 @@ const statusBox = document.querySelector("#status");
 const statusText = document.querySelector("#statusText");
 const spinner = document.querySelector(".spinner");
 const resultBody = document.querySelector("#resultBody");
+const formatFileName = document.querySelector("#formatFileName");
 
 let originalFile = null;
 let compressedFile = null;
@@ -62,7 +63,10 @@ function getOutputType(file) {
 function buildOutputName(file, outputType) {
   const baseName = file.name.replace(/\.[^.]+$/, "");
   const extension = extensionByType[outputType] || "jpg";
-  return `${baseName}-compressed.${extension}`;
+  if(formatFileName.value === "original")
+    return `${baseName}.${extension}`;
+  else
+    return `${baseName}-compressed.${extension}`;
 }
 
 function renderResult() {
